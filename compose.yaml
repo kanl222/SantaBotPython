@@ -1,0 +1,12 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      TOKEN: "${TOKEN:?Set TOKEN in .env or in the shell environment}"
+      OWNER_ID: "${OWNER_ID:?Set OWNER_ID in .env or in the shell environment}"
+    volumes:
+      - santa-data:/data
+
+volumes:
+  santa-data:
